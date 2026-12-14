@@ -20,6 +20,15 @@ impl GameMap {
         self.maat.get(i)
     }
 
+    pub fn get_country_by_name(&self, name: &str) -> Option<&Country> {
+        for country in self.maat.iter() {
+            if country.get_name() == name {
+                return Some(country);
+            }
+        }
+        return None;
+    }
+
     pub fn list_countries(&self) {
         for (i, country) in self.maat.iter().enumerate() {
             println!("{}) {}", i + 1, country.get_name());

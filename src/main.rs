@@ -1,7 +1,5 @@
 mod game;
 
-use game::Country::Country;
-
 use std::io;
 
 use crate::game::{GameMap::GameMap, Player::Player};
@@ -21,9 +19,19 @@ fn main() {
     let valinta: usize = syöte.trim().parse().expect("Error parsing choice");
 
     let player = Player::new(
-        game_map
-            .get_country_by_index(valinta)
-            .expect("Unknown choice. Exiting."),
+        match game_map.get_country_by_name(match valinta {
+            1 => "Finland",
+            2 => "Sweden",
+            3 => "Norway",
+            4 => "Denmark",
+            _ => "",
+        }) {
+            Some(country) => country,
+            None => {
+                println!("No such country. Exiting.");
+                return;
+            }
+        },
     );
 
     loop {
