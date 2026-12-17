@@ -75,20 +75,14 @@ fn main() {
                     Err(_) => continue,
                 };
 
-                let choice = match game_map.get_country_by_index(if choice > 0 {
+                let choice = game_map.get_country_by_index(if choice > 0 {
                     choice - 1
                 } else {
                     println!("No such country.");
                     continue;
-                }) {
-                    Some(country) => country,
-                    None => {
-                        println!("No such country.");
-                        continue;
-                    }
-                };
+                });
 
-                if std::ptr::eq(choice, player.get_country()) {
+                if choice.get_name() == player.get_country().get_name() {
                     println!("You can't spy on your own nation!");
                     continue;
                 }
