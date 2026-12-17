@@ -41,3 +41,15 @@ impl Country {
         println!("Army size: {}", self.armeijan_koko);
     }
 }
+
+impl Clone for Country {
+    fn clone(&self) -> Self {
+        Country {
+            nimi: String::from(&self.nimi),
+            väestö: self.väestö,
+            armeijan_koko: self.armeijan_koko,
+            valloitetut_maat: self.valloitetut_maat.clone(),
+            is_conquered: self.is_conquered,
+        }
+    }
+}

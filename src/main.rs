@@ -26,7 +26,7 @@ fn main() {
             4 => "Denmark",
             _ => "",
         }) {
-            Some(country) => country,
+            Some(country) => country.clone(),
             None => {
                 println!("No such country. Exiting.");
                 return;

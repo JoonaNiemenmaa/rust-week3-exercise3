@@ -1,11 +1,11 @@
 use crate::game::Country::Country;
 
-pub struct Player<'a> {
-    country: &'a Country,
+pub struct Player {
+    country: Country,
 }
 
-impl<'a> Player<'a> {
-    pub fn new(country: &'a Country) -> Self {
+impl Player {
+    pub fn new(country: Country) -> Self {
         Player { country: country }
     }
 
